@@ -1,0 +1,56 @@
+﻿@model IEnumerable<SkillSwapMVC.Models.User>
+
+@{
+    ViewData["Title"] = "Users";
+}
+
+<h2 class="mb-4">User Directory</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success mb-3">
+        <i class="bi bi-person-plus"></i> Add New User
+    </a>
+</p>
+<form asp-action="Index" method="get" class="row mb-3">
+    <div class="col-md-4">
+        <input type="text" name="searchString" value="@Context.Request.Query["searchString"]" class="form-control" placeholder="🔍 Search by Email" />
+    </div>
+    <div class="col-md-auto">
+        <button type="submit" class="btn btn-outline-primary">
+            <i class="bi bi-search"></i> Search
+        </button>
+    </div>
+</form>
+
+
+<table class="table table-bordered table-hover table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>User ID</th>
+            <th>Email</th>
+            <th>Other Info</th>
+            <th style="width: 180px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.UserId</td>
+                <td>@user.Email</td>
+                <td>--</td> <!-- Add more fields as needed -->
+                <td>
+                    <a asp-action="Details" asp-route-id="@user.UserId" class="btn btn-sm btn-info me-1">
+                        <i class="bi bi-eye"></i>
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@user.UserId" class="btn btn-sm btn-warning me-1">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@user.UserId" class="btn btn-sm btn-danger">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

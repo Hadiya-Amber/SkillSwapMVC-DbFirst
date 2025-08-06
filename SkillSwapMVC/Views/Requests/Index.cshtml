@@ -1,0 +1,33 @@
+﻿@model IEnumerable<SkillSwapMVC.Models.Request>
+
+@{
+    ViewData["Title"] = "Requests";
+}
+
+<h2 class="mb-3">All Requests</h2>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>User</th>
+            <th>Skill</th>
+            <th>Desired Level</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.User?.Email</td>
+                <td>@item.Skill?.SkillName</td>
+                <td>@item.DesiredLevel</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.RequestId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.RequestId" class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.RequestId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

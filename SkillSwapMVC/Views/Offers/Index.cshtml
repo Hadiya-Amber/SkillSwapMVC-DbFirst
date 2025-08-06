@@ -1,0 +1,40 @@
+﻿@model IEnumerable<SkillSwapMVC.Models.Offer>
+
+@{
+    ViewData["Title"] = "Offers";
+}
+
+<h2>Available Offers</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">➕ Create New Offer</a>
+</p>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm border-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Skill: @item.Skill?.SkillName</h5>
+                    <p class="card-text">
+                        <strong>Offered by:</strong> @item.User?.Email <br />
+                        <strong>Experience Level:</strong> @item.ExperienceLevel <br />
+                        <strong>Active:</strong> @(item.IsActive == true ? "✅ Yes" : "❌ No")
+                    </p>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <a asp-action="Details" asp-route-id="@item.OfferId" class="btn btn-sm btn-outline-primary me-1">
+                        <i class="bi bi-eye"></i> View
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@item.OfferId" class="btn btn-sm btn-outline-warning me-1">
+                        <i class="bi bi-pencil"></i> Edit
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.OfferId" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

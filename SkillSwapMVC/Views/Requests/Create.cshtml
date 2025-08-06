@@ -1,0 +1,44 @@
+﻿@model SkillSwapMVC.Models.Request
+
+@{
+    ViewData["Title"] = "Create Request";
+}
+
+<h2 class="mb-4">Create a New Request</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="UserId" class="form-label"></label>
+                <select asp-for="UserId" class="form-select" asp-items="ViewBag.UserId"></select>
+                <span asp-validation-for="UserId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SkillId" class="form-label"></label>
+                <select asp-for="SkillId" class="form-select" asp-items="ViewBag.SkillId"></select>
+                <span asp-validation-for="SkillId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DesiredLevel" class="form-label"></label>
+                <input asp-for="DesiredLevel" class="form-control" />
+                <span asp-validation-for="DesiredLevel" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

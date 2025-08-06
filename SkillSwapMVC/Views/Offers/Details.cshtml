@@ -1,0 +1,25 @@
+﻿@model SkillSwapMVC.Models.Offer
+@{
+    ViewData["Title"] = "Offer Details";
+}
+
+<h2>Offer Details</h2>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Skill</dt>
+        <dd class="col-sm-10">@Model.Skill?.SkillName</dd>
+
+        <dt class="col-sm-2">User</dt>
+        <dd class="col-sm-10">@Model.User?.Email</dd>
+
+        <dt class="col-sm-2">Experience Level</dt>
+        <dd class="col-sm-10">@Model.ExperienceLevel</dd>
+
+        <dt class="col-sm-2">Is Active</dt>
+        <dd class="col-sm-10">@(Model.IsActive == true ? "Yes" : "No")</dd>
+    </dl>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.OfferId" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>
